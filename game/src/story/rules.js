@@ -1,11 +1,12 @@
 // The rules of the harbour: what each click does and what Wick carries. No drawing here.
 import { VIEW, HOTSPOTS } from './layout.js';
 import { ITEMS, marrowSays } from './dialogue.js';
+import { newLock, turnDial, SYMBOL_NAMES, dialSymbol, dialRight } from './lock.js';
 
 export function newGame() {
   return {
     flags: { met: false, askedFirst: false, scolded: false, gotFish: false, gotOil: false, catGone: false, gotKey: false, gaveMatches: false, doorOpen: false, filled: false, lit: false },
-    inventory: [], selected: null, target: null, time: 0, ending: 0,
+    inventory: [], selected: null, lock: newLock(), target: null, time: 0, ending: 0,
     wick: { x: 210, face: 1, walking: false },
     line: { who: 'Wick', text: 'Three nights the harbour lamp has been dark. Marrow will know why.' },
   };
@@ -81,7 +82,8 @@ const ACTIONS = {
   },
   door(g, f, item) {
     if (f.doorOpen) return say(g, 'The stair is open. The lamp is at the top.');
-    if (item === 'key') { f.doorOpen = true; spend(g, 'key'); return say(g, 'It turns with a groan. The stair smells of old rain.'); }
+    if (item === 'key') { f.keyTurned = true; spend(g, 'key'); }
+    if (f.keyTurned) { g.lock.open = true; return say(g, 'The key turns, but three dials still hold the door. His rhyme is cut above them.'); }
     say(g, item ? 'That will not open a lock.' : 'Locked. The keyhole is shaped like a tiny lighthouse.');
   },
   lamp(g, f, item) {
@@ -93,6 +95,14 @@ const ACTIONS = {
     say(g, f.filled ? 'Filled and waiting. It needs a flame.' : 'Cold and empty. It needs oil, then fire.');
   },
 };
+
+/** One click on a dial: Wick names what came up, and the door gives way when all three fit. */
+export function pressDial(g, i) {
+  if (turnDial(g.lock, i)) { g.lock.open = false; g.flags.doorOpen = true; return say(g, 'Moon, herring, boat. The bolts slide back. The stair smells of old rain.'); }
+  say(g, `${SYMBOL_NAMES[dialSymbol(g.lock, i)]}. ${dialRight(g.lock, i) ? 'Something clicks into place.' : 'The dial does not settle.'}`);
+}
+
+export function closeLock(g) { g.lock.open = false; }
 
 export function interact(g, id) { ACTIONS[id](g, g.flags, g.selected); }
 
@@ -112,9 +122,20 @@ export function step(g, dt) {
   w.x += w.face * Math.min(Math.abs(dx), 320 * dt);
 }
 
+/** What Marrow has seen Wick do, newest last; shown beside the pockets. */
+export function marrowMemory(f) {
+  const seen = [];
+  if (f.askedFirst) seen.push('You asked before you took.');
+  else if (f.gotFish) seen.push('You took a herring unasked.');
+  if (f.catGone) seen.push('You paid the Captain in fish.');
+  if (f.gaveMatches) seen.push('You came back for the flame.');
+  return seen.slice(-2);
+}
+
 export function goalText(f) {
   if (f.lit) return 'The boats are coming home.';
   if (f.doorOpen) return f.gaveMatches ? 'Fill the lamp, then light it.' : 'Marrow has the flame.';
+  if (f.keyTurned) return 'Set the dials to his rhyme.';
   if (f.gotKey) return 'Open the lighthouse.';
   return f.met || f.gotFish ? 'Win the key from the cat.' : 'Ask Marrow about the lamp.';
 }

@@ -1,7 +1,7 @@
 // Below the scene: the dialogue line, the pockets (inventory strip) and tonight's goal.
 import { VIEW } from '../story/layout.js';
 import { ITEMS } from '../story/dialogue.js';
-import { goalText } from '../story/rules.js';
+import { goalText, marrowMemory } from '../story/rules.js';
 import { paintItem } from '../paint/items.js';
 import { gradient } from '../paint/brush.js';
 
@@ -28,7 +28,7 @@ function paintDialogue(c, line) {
 }
 
 function paintPockets(c, g) {
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 3; i++) {
     const [x, y, s] = slotBox(i), id = g.inventory[i], chosen = id && g.selected === id;
     c.fillStyle = chosen ? '#6a4a8c' : id ? '#3a2a58' : '#1b1230'; c.fillRect(x, y, s, s);
     c.lineWidth = chosen ? 4 : 2.5; c.strokeStyle = chosen ? '#fff0a0' : '#d0a040'; c.strokeRect(x, y, s, s);
@@ -38,11 +38,19 @@ function paintPockets(c, g) {
   }
 }
 
+function paintMemory(c, flags) {
+  c.fillStyle = '#2c1630'; c.fillRect(280, 524, 360, 70); c.lineWidth = 2; c.strokeStyle = '#ff9ab8'; c.strokeRect(280, 524, 360, 70);
+  c.font = 'bold 15px Georgia, serif'; c.fillStyle = '#ff9ab8'; c.fillText('MARROW REMEMBERS', 294, 542);
+  const seen = marrowMemory(flags);
+  c.font = '18px Georgia, serif'; c.fillStyle = '#fff6e4';
+  (seen.length ? seen : ['Nothing yet. She is watching.']).forEach((l, i) => c.fillText(l, 294, 565 + i * 22));
+}
+
 export function paintPanel(c, g) {
   c.fillStyle = gradient(c, 0, 450, 0, 600, '#33224a', '#1a1030'); c.fillRect(0, 450, VIEW.width, 150);
   paintDialogue(c, g.line);
   c.fillStyle = '#e8b848'; c.fillRect(0, 448, VIEW.width, 3); c.fillRect(0, 516, VIEW.width, 2);
-  paintPockets(c, g);
-  c.font = 'bold 15px Georgia, serif'; c.fillStyle = '#e8b848'; c.fillText('TONIGHT', 458, 550);
-  c.font = '20px Georgia, serif'; c.fillStyle = '#e4d8f8'; c.fillText(goalText(g.flags), 458, 576);
+  paintPockets(c, g); paintMemory(c, g.flags);
+  c.font = 'bold 15px Georgia, serif'; c.fillStyle = '#e8b848'; c.fillText('TONIGHT', 668, 546);
+  c.font = '20px Georgia, serif'; c.fillStyle = '#e4d8f8'; wrap(c, goalText(g.flags), 280).forEach((l, i) => c.fillText(l, 668, 572 + i * 22));
 }

@@ -11,8 +11,8 @@ export function marrowSays(f) {
   if (f.gotKey) {
     f.gaveMatches = true;
     return f.askedFirst
-      ? 'You asked before you took, and the Captain gave you his key. Here are my matches. Bring my boy home.'
-      : 'You pinched my herring, but you got the key with it. Take my matches and make it worth it.';
+      ? 'You asked before you took, and the Captain gave you his key. Here are my matches. The door has his rhyme.'
+      : 'You pinched my herring, but you got the key with it. Take my matches. The door has his rhyme.';
   }
   if (f.gotFish && !f.askedFirst && !f.scolded) { f.scolded = true; return 'That is my herring in your pocket. I saw. If it is for the cat, I will let it pass.'; }
   if (f.gotFish) return 'That cat sits on the lighthouse key. He will trade it for one thing only, and you have it.';

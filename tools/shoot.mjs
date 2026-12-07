@@ -68,9 +68,11 @@ await hold('fish'); await mouse(645, 385, false); await wait(500); await shoot('
 await go(645, 385);                                   // the cat takes the herring
 await go(645, 400);                                   // pick up the key
 await go(462, 360);                                   // she remembers, and gives her matches
-await mouse(846, 390, false); await wait(500); await shoot('2-her-matches.jpg');
 
-await go(846, 390); await hold('key'); await go(846, 390);
+await hold('key'); await go(846, 390);
+const dial = async (x, times) => { for (let k = 0; k < times; k++) { await mouse(x, 306); await wait(120); } };
+await dial(300, 1); await dial(480, 1); await mouse(660, 306, false); await wait(400); await shoot('2-his-rhyme.jpg');
+await dial(660, 4);
 await hold('oil'); await go(845, 135, 1500);
 await hold('matches'); await mouse(845, 135); await wait(4200); await mouse(700, 190, false); await wait(300); await shoot('3-lamp-lit.jpg');
 

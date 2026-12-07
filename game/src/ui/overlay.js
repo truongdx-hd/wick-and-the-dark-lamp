@@ -32,7 +32,7 @@ export function paintTalkMark(c, g) {
 }
 
 export function paintCursor(c, g, mouse) {
-  const { x, y } = mouse, over = y < VIEW.sceneHeight ? hotspotAt(g, x, y) : null;
+  const { x, y } = mouse, over = y < VIEW.sceneHeight && !g.lock.open ? hotspotAt(g, x, y) : null;
   if (over) pill(c, verbFor(g, over), x + 40, Math.min(y + 36, 436), '#fff6e4', '#2a1840');
   if (g.selected) paintItem(c, g.selected, x + 20, y + 14, 0.8);
   c.save(); c.translate(x, y); c.scale(1.2, 1.2);
