@@ -1,5 +1,5 @@
 // Drawn over the scene: hotspot name tags, the talk mark, the verb cursor and the ending card.
-import { VIEW, HOTSPOTS } from '../story/layout.js';
+import { VIEW, ROOMS } from '../story/layout.js';
 import { endingLines } from '../story/dialogue.js';
 import { hotspotAt, hotspotVisible, hotspotLabel, verbFor } from '../story/rules.js';
 import { paintItem } from '../paint/items.js';
@@ -16,7 +16,7 @@ function pill(c, text, x, y, fill, ink) {
 export function paintHotspotTags(c, g, mouse) {
   if (g.ending) return;
   const hovered = hotspotAt(g, mouse.x, mouse.y);
-  for (const [id, spot] of Object.entries(HOTSPOTS)) {
+  for (const [id, spot] of Object.entries(ROOMS[g.room])) {
     if (!hotspotVisible(g, id)) continue;
     const [x, y] = spot.tag, hot = id === hovered;
     pill(c, hotspotLabel(g, id), x, y, hot ? '#ffe08a' : 'rgba(24,14,44,0.88)', hot ? '#2a1840' : '#fff0c0');
@@ -25,7 +25,7 @@ export function paintHotspotTags(c, g, mouse) {
 }
 
 export function paintTalkMark(c, g) {
-  if (g.line.who !== 'Marrow') return;
+  if (g.line.who !== 'Marrow' || g.room !== 'quay' || g.talking) return;
   c.fillStyle = '#fff6e4'; c.beginPath(); c.roundRect(486, 292, 42, 24, 12); c.fill();
   shape(c, '#fff6e4', [[494, 313], [486, 324], [506, 315]]);
   [497, 507, 517].forEach((x, i) => oval(c, x, 304 + Math.sin(g.time * 6 + i) * 2, 3, 3, '#a0486a'));
@@ -33,7 +33,7 @@ export function paintTalkMark(c, g) {
 
 export function paintCursor(c, g, mouse) {
   const { x, y } = mouse, over = y < VIEW.sceneHeight && !g.lock.open ? hotspotAt(g, x, y) : null;
-  if (over) pill(c, verbFor(g, over), x + 40, Math.min(y + 36, 436), '#fff6e4', '#2a1840');
+  if (over) pill(c, verbFor(g, over), x + 40, 438, '#fff6e4', '#2a1840');
   if (g.selected) paintItem(c, g.selected, x + 20, y + 14, 0.8);
   c.save(); c.translate(x, y); c.scale(1.2, 1.2);
   c.fillStyle = over ? '#ffe08a' : '#ffffff'; c.strokeStyle = '#1c1442'; c.lineWidth = 2;

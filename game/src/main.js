@@ -1,10 +1,11 @@
 // Wick and the Dark Lamp: input and the frame loop.
 import { VIEW } from './story/layout.js';
-import { newGame, clickScene, clickItem, step, pressDial, closeLock } from './story/rules.js';
+import { newGame, clickScene, clickItem, step, pressDial, closeLock, askMarrow } from './story/rules.js';
 import { paintBackdrop } from './paint/sky.js';
 import { paintScene } from './paint/scene.js';
 import { paintPanel, slotBox } from './ui/panel.js';
 import { paintCloseup, dialAt, onCloseButton } from './ui/closeup.js';
+import { choiceAt, paintChoices } from './ui/choices.js';
 import { paintHotspotTags, paintTalkMark, paintCursor, paintEnding } from './ui/overlay.js';
 
 const canvas = document.getElementById('stage');
@@ -26,6 +27,8 @@ function press(e) {
     if (dial >= 0) pressDial(game, dial); else if (onCloseButton(mouse.x, mouse.y)) closeLock(game);
     return;
   }
+  const topic = choiceAt(game, mouse.x, mouse.y);
+  if (topic) return askMarrow(game, topic);
   if (mouse.y < VIEW.sceneHeight) return clickScene(game, mouse.x, mouse.y);
   game.inventory.forEach((id, i) => {
     const [x, y, s] = slotBox(i);
@@ -34,7 +37,7 @@ function press(e) {
 }
 
 function key(e) {
-  if (e.code === 'Escape') { game.selected = null; closeLock(game); }
+  if (e.code === 'Escape') { game.selected = null; game.talking = false; closeLock(game); }
   if (e.code === 'KeyR') game = newGame();
   const slot = /^Digit([1-3])$/.exec(e.code);
   if (!slot) return;
@@ -47,7 +50,7 @@ function frame(ms) {
   step(game, Math.min(0.05, (ms - last) / 1000)); last = ms;
   c.setTransform(VIEW.scale, 0, 0, VIEW.scale, 0, 0);
   paintScene(c, backdrop, game);
-  if (!game.lock.open) { paintHotspotTags(c, game, mouse); paintTalkMark(c, game); }
+  if (!game.lock.open) { paintHotspotTags(c, game, mouse); paintTalkMark(c, game); paintChoices(c, game, mouse); }
   paintCloseup(c, game, mouse);
   paintPanel(c, game); paintEnding(c, game); paintCursor(c, game, mouse);
   requestAnimationFrame(frame);

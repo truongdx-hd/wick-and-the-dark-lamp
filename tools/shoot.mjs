@@ -63,7 +63,8 @@ const go = async (x, y, ms = 3000) => { await mouse(x, y); await wait(ms); };
 await go(110, 320);                                   // take a herring without asking
 await go(300, 390);                                   // the salt crate: lamp oil
 await go(462, 360);                                   // Marrow saw that
-await hold('fish'); await mouse(645, 385, false); await wait(500); await shoot('1-marrow-saw-that.jpg');
+await mouse(413, 203); await wait(200);               // ask after her boy
+await hold('fish'); await mouse(645, 385, false); await wait(500); await shoot('1-ask-marrow.jpg');
 
 await go(645, 385);                                   // the cat takes the herring
 await go(645, 400);                                   // pick up the key
@@ -71,10 +72,14 @@ await go(462, 360);                                   // she remembers, and give
 
 await hold('key'); await go(846, 390);
 const dial = async (x, times) => { for (let k = 0; k < times; k++) { await mouse(x, 306); await wait(120); } };
-await dial(300, 1); await dial(480, 1); await mouse(660, 306, false); await wait(400); await shoot('2-his-rhyme.jpg');
+await dial(300, 1); await dial(480, 1); await mouse(660, 306, false); await wait(400); await shoot('3-his-rhyme.jpg');
 await dial(660, 4);
-await hold('oil'); await go(845, 135, 1500);
-await hold('matches'); await mouse(845, 135); await wait(4200); await mouse(700, 190, false); await wait(300); await shoot('3-lamp-lit.jpg');
+await go(846, 390);                                   // climb to the lamp room
+await go(640, 360); await go(640, 360);               // turn the lens to Gull Rock
+await go(120, 370, 3500);                             // read his logbook
+await hold('oil'); await mouse(480, 300, false); await wait(400); await shoot('2-lamp-room.jpg');
+await go(480, 300, 3000);
+await hold('matches'); await mouse(480, 300); await wait(6000); await mouse(700, 190, false); await wait(300); await shoot('4-lamp-lit.jpg');
 
 console.log(await run('JSON.stringify(window.__game.state.flags)'), errors);
 ws.close(); chrome.kill(); server.close();
