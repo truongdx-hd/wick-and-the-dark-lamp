@@ -147,7 +147,7 @@ function drawCrate(c, g) {
   c.strokeStyle = '#3a2418'; c.lineWidth = 2; c.strokeRect(x, y + 12, 110, 66);
   c.beginPath(); c.moveTo(x, y + 12); c.lineTo(x + 110, y + 78); c.moveTo(x + 110, y + 12); c.lineTo(x, y + 78); c.stroke();
   c.fillStyle = '#f0e8dc'; for (let i = 0; i < 18; i++) c.fillRect(x + 4 + (i * 53) % 100, y + 4 + (i * 7) % 8, 3, 2);
-  c.fillStyle = '#e8d6a8'; c.font = 'bold 11px Georgia, serif'; c.fillText('SALT', x + 40, y + 50);
+  c.fillStyle = '#e8d6a8'; c.font = 'bold 12px Georgia, serif'; c.textAlign = 'center'; c.fillText('SALT', x + 55, y + 50); c.textAlign = 'left';
 }
 
 function drawCat(c, g, t) {

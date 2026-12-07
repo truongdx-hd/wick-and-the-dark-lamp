@@ -50,7 +50,7 @@ function drawPanel() {
     c.font = '19px Georgia, serif'; c.fillStyle = '#f6ecd8';
     wrap(game.line.text, 270).slice(0, 4).forEach((l, i) => c.fillText(l, 28, y0 + 60 + i * 24));
   } else {
-    c.font = 'italic 18px Georgia, serif'; c.fillStyle = '#a695c4'; c.fillText(hover || 'Click the harbour to walk. Click things to use them.', 28, y0 + 62);
+    c.font = 'italic 18px Georgia, serif'; c.fillStyle = '#a695c4'; c.fillText(hover || 'Click the harbour to walk. Click glowing things to use them.', 28, y0 + 62);
   }
   // inventory strip (centre)
   c.font = 'bold 13px Georgia, serif'; c.fillStyle = '#e0b84a'; c.fillText('POCKETS', SLOT.x0, SLOT.y - 8);

@@ -14,8 +14,8 @@ export const SPOTS = {
   net: { label: 'Drying net', x: 96, stand: 190, box: [60, 150, 190, 290] },
   crate: { label: 'Salt crate', x: 520, stand: 520, box: [470, 262, 580, 336] },
   cat: { label: 'Captain Biscuit', x: 790, stand: 735, box: [745, 250, 850, 318] },
-  door: { label: 'Lighthouse door', x: 1085, stand: 1040, box: [1048, 236, 1124, 336] },
-  lamp: { label: 'The lamp', x: 1085, stand: 1060, box: [1040, 58, 1130, 118] },
+  door: { label: 'Lighthouse door', x: 1085, stand: 1010, box: [1048, 236, 1124, 336] },
+  lamp: { label: 'The lamp', x: 1085, stand: 1010, box: [1040, 58, 1130, 118] },
 };
 
 export function newGame() {
