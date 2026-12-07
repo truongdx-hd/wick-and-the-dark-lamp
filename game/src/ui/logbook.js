@@ -2,17 +2,17 @@
 import { gradient, oval, shape, stroke } from '../paint/brush.js';
 
 function paintBook(c) {
-  c.fillStyle = 'rgba(8,4,20,0.8)'; c.fillRect(0, 0, 960, 450);
-  c.fillStyle = '#6a2c28'; c.beginPath(); c.roundRect(40, 18, 880, 418, 18); c.fill();
-  c.fillStyle = gradient(c, 56, 0, 904, 0, '#e8d4a4', '#fbeecb', '#b89c70', '#fbeecb', '#e8d4a4'); c.fillRect(56, 30, 848, 392);
+  c.fillStyle = '#6a2c28'; c.fillRect(0, 0, 960, 600);
+  c.fillStyle = gradient(c, 18, 0, 942, 0, '#e8d4a4', '#fbeecb', '#b89c70', '#fbeecb', '#e8d4a4'); c.fillRect(18, 18, 924, 564);
 }
 
 function paintWords(c) {
-  c.textAlign = 'center'; c.fillStyle = '#8a3028'; c.font = 'bold 30px Georgia, serif'; c.fillText('THE LAST PAGE', 268, 84);
-  c.fillStyle = '#2a1830'; c.font = 'italic bold 44px Georgia, serif';
-  ['Coming home,', 'steer where', 'the gulls sleep.'].forEach((l, i) => c.fillText(l, 268, 158 + i * 56));
-  c.fillStyle = '#8a3028'; c.font = 'italic bold 31px Georgia, serif';
-  ['The Teeth bite', 'in the dark.'].forEach((l, i) => c.fillText(l, 268, 346 + i * 40));
+  c.textAlign = 'center'; c.fillStyle = '#8a3028'; c.font = 'bold 28px Georgia, serif'; c.fillText('THE LAST PAGE OF HIS LOG', 480, 58);
+  c.fillStyle = '#2a1830'; c.font = 'italic bold 78px Georgia, serif';
+  ['Coming home, steer', 'where the gulls sleep.'].forEach((l, i) => c.fillText(l, 480, 136 + i * 82, 890));
+  c.fillStyle = '#8a3028'; c.font = 'italic bold 54px Georgia, serif';
+  ['The Teeth', 'bite in', 'the dark.'].forEach((l, i) => c.fillText(l, 236, 348 + i * 66));
+  c.font = 'italic 17px Georgia, serif'; c.fillText('Click to close the book.', 236, 556);
 }
 
 function paintGull(c, x, y, s) {
@@ -36,6 +36,7 @@ function paintChart(c) {
 
 export function paintLogbook(c, g) {
   if (!g.reading) return;
-  paintBook(c); paintWords(c); paintChart(c);
+  paintBook(c); paintWords(c);
+  c.save(); c.translate(472 - 498 * 0.92, 248 - 52 * 0.92); c.scale(0.92, 0.92); paintChart(c); c.restore();
   c.textAlign = 'left';
 }

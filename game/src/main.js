@@ -51,10 +51,13 @@ let last = 0;
 function frame(ms) {
   step(game, Math.min(0.05, (ms - last) / 1000)); last = ms;
   c.setTransform(VIEW.scale, 0, 0, VIEW.scale, 0, 0);
-  paintScene(c, backdrop, game);
+  // the homecoming takes the whole screen: scene units 135..855 fill it, and the pockets are put away
+  const homeward = game.room === 'sea';
+  c.save(); if (homeward) { c.translate(-180, 0); c.scale(4 / 3, 4 / 3); }
+  paintScene(c, backdrop, game); c.restore();
   if (!game.lock.open && !game.reading) { paintHotspotTags(c, game, mouse); paintTalkMark(c, game); paintChoices(c, game, mouse); }
-  paintCloseup(c, game, mouse); paintLogbook(c, game);
-  paintPanel(c, game); paintEnding(c, game); paintCursor(c, game, mouse);
+  paintCloseup(c, game, mouse); if (!homeward) paintPanel(c, game);
+  paintLogbook(c, game); paintEnding(c, game); paintCursor(c, game, mouse);
   requestAnimationFrame(frame);
 }
 
