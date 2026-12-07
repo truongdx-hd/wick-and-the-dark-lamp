@@ -77,7 +77,7 @@ await dial(660, 4);
 await go(846, 390);                                   // climb to the lamp room
 await go(640, 360); await go(640, 360);               // turn the lens to Gull Rock
 await go(120, 370, 3500); await shoot('3-his-logbook.jpg'); await mouse(480, 100); // read his logbook, close it
-await hold('oil'); await mouse(480, 300, false); await wait(400); await shoot('2-lamp-room.jpg');
+await hold('oil'); await mouse(480, 300, false); await wait(400); await shoot('0-lamp-room.jpg');
 await go(480, 300, 3000);
 await hold('matches'); await mouse(480, 300); await wait(6000); await mouse(940, 590, false); await wait(300); await shoot('4-lamp-lit.jpg');
 
