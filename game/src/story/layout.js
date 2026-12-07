@@ -3,6 +3,7 @@ export const VIEW = { width: 960, height: 600, sceneHeight: 450, scale: 4 / 3, f
 
 // One table per room. box = clickable area, stand = where Wick walks to, face = the point Wick looks at, tag = label position.
 export const ROOMS = {
+  sea: {},
   quay: {
     net: { label: 'Herring net', box: [40, 240, 180, 392], stand: 190, face: 110, tag: [111, 260] },
     crate: { label: 'Salt crate', box: [255, 354, 345, 430], stand: 365, face: 300, tag: [300, 338] },

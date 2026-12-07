@@ -5,6 +5,7 @@ import { paintBackdrop } from './paint/sky.js';
 import { paintScene } from './paint/scene.js';
 import { paintPanel, slotBox } from './ui/panel.js';
 import { paintCloseup, dialAt, onCloseButton } from './ui/closeup.js';
+import { paintLogbook } from './ui/logbook.js';
 import { choiceAt, paintChoices } from './ui/choices.js';
 import { paintHotspotTags, paintTalkMark, paintCursor, paintEnding } from './ui/overlay.js';
 
@@ -22,6 +23,7 @@ function pointer(e) {
 function press(e) {
   pointer(e); canvas.focus();
   if (game.ending) return;
+  if (game.reading) { game.reading = false; return; }
   if (game.lock.open && mouse.y < VIEW.sceneHeight) {
     const dial = dialAt(mouse.x, mouse.y);
     if (dial >= 0) pressDial(game, dial); else if (onCloseButton(mouse.x, mouse.y)) closeLock(game);
@@ -37,7 +39,7 @@ function press(e) {
 }
 
 function key(e) {
-  if (e.code === 'Escape') { game.selected = null; game.talking = false; closeLock(game); }
+  if (e.code === 'Escape') { game.selected = null; game.talking = false; game.reading = false; closeLock(game); }
   if (e.code === 'KeyR') game = newGame();
   const slot = /^Digit([1-3])$/.exec(e.code);
   if (!slot) return;
@@ -50,8 +52,8 @@ function frame(ms) {
   step(game, Math.min(0.05, (ms - last) / 1000)); last = ms;
   c.setTransform(VIEW.scale, 0, 0, VIEW.scale, 0, 0);
   paintScene(c, backdrop, game);
-  if (!game.lock.open) { paintHotspotTags(c, game, mouse); paintTalkMark(c, game); paintChoices(c, game, mouse); }
-  paintCloseup(c, game, mouse);
+  if (!game.lock.open && !game.reading) { paintHotspotTags(c, game, mouse); paintTalkMark(c, game); paintChoices(c, game, mouse); }
+  paintCloseup(c, game, mouse); paintLogbook(c, game);
   paintPanel(c, game); paintEnding(c, game); paintCursor(c, game, mouse);
   requestAnimationFrame(frame);
 }

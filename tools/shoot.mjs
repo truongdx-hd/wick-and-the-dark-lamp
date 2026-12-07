@@ -72,14 +72,14 @@ await go(462, 360);                                   // she remembers, and give
 
 await hold('key'); await go(846, 390);
 const dial = async (x, times) => { for (let k = 0; k < times; k++) { await mouse(x, 306); await wait(120); } };
-await dial(300, 1); await dial(480, 1); await mouse(660, 306, false); await wait(400); await shoot('3-his-rhyme.jpg');
+await dial(300, 1); await dial(480, 1); await wait(200);
 await dial(660, 4);
 await go(846, 390);                                   // climb to the lamp room
 await go(640, 360); await go(640, 360);               // turn the lens to Gull Rock
-await go(120, 370, 3500);                             // read his logbook
+await go(120, 370, 3500); await shoot('3-his-logbook.jpg'); await mouse(480, 100); // read his logbook, close it
 await hold('oil'); await mouse(480, 300, false); await wait(400); await shoot('2-lamp-room.jpg');
 await go(480, 300, 3000);
-await hold('matches'); await mouse(480, 300); await wait(6000); await mouse(700, 190, false); await wait(300); await shoot('4-lamp-lit.jpg');
+await hold('matches'); await mouse(480, 300); await wait(6000); await mouse(940, 590, false); await wait(300); await shoot('4-lamp-lit.jpg');
 
 console.log(await run('JSON.stringify(window.__game.state.flags)'), errors);
 ws.close(); chrome.kill(); server.close();

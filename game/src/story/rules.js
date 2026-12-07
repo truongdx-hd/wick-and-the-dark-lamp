@@ -8,7 +8,7 @@ import { newLock, turnDial, SYMBOL_NAMES, dialSymbol, dialRight } from './lock.j
 export function newGame() {
   return {
     flags: { met: false, askedFirst: false, scolded: false, gotFish: false, gotOil: false, catGone: false, gotKey: false, gaveMatches: false, doorOpen: false, filled: false, lit: false, askedBoy: false, askedCat: false, readLog: false },
-    room: 'quay', talking: false, aim: newLens(),
+    room: 'quay', talking: false, reading: false, aim: newLens(),
     inventory: [], selected: null, lock: newLock(), target: null, time: 0, ending: 0,
     wick: { x: 210, face: 1, walking: false },
     line: { who: 'Wick', text: 'Three nights the harbour lamp has been dark. Marrow will know why.' },
@@ -113,7 +113,7 @@ const ACTIONS = {
   },
   log(g, f, item) {
     if (item) return say(g, 'Best not to get anything on his pages.');
-    f.readLog = true; say(g, LOG_LINE);
+    f.readLog = true; g.reading = true; say(g, LOG_LINE);
   },
   crank(g, f, item) {
     if (item) return say(g, 'The crank only wants a hand.');
@@ -135,7 +135,7 @@ export function interact(g, id) { ACTIONS[id](g, g.flags, g.selected); }
 export function step(g, dt) {
   g.time += dt;
   if (g.ending) g.ending += dt;
-  if (g.ending > 1.6 && g.room === 'lamp') { g.room = 'quay'; g.wick.x = 775; g.wick.face = -1; }
+  if (g.ending > 1.6) g.room = 'sea';
   const w = g.wick;
   w.walking = Boolean(g.target);
   if (!g.target) return;

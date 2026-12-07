@@ -8,13 +8,15 @@
 
 ![Asking Marrow](screenshots/1-ask-marrow.jpg)
 
+![His logbook](screenshots/3-his-logbook.jpg)
+
 Click the quay to walk, click people and things to talk, look or use. Click a pocket item (or press 1-3) to pick it up, then click what to use it on; press it again to put it back and hear what it is. Right-click or Esc also puts it away. R starts over.
 
 Everything is painted in code on one canvas, no assets, no network. `node tools/shoot.mjs` plays the game from start to end and takes the screenshots.
 
 - `game/src/story/` layout, rules, Marrow's topics and memory, the lens
-- `game/src/paint/` sky, shore, lamp room, characters, pocket items
-- `game/src/ui/` dialogue and pockets panel, hotspot tags and cursor
+- `game/src/paint/` sky, shore, lamp room, characters, pocket items, the homecoming at sea
+- `game/src/ui/` dialogue and pockets panel, hotspot tags and cursor, the lock and logbook close-ups
 
 ```sh
 python3 -m http.server 8080 -d game

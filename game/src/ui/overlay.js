@@ -32,7 +32,7 @@ export function paintTalkMark(c, g) {
 }
 
 export function paintCursor(c, g, mouse) {
-  const { x, y } = mouse, over = y < VIEW.sceneHeight && !g.lock.open ? hotspotAt(g, x, y) : null;
+  const { x, y } = mouse, over = y < VIEW.sceneHeight && !g.lock.open && !g.reading && !g.ending ? hotspotAt(g, x, y) : null;
   if (over) pill(c, verbFor(g, over), x + 40, 438, '#fff6e4', '#2a1840');
   if (g.selected) paintItem(c, g.selected, x + 20, y + 14, 0.8);
   c.save(); c.translate(x, y); c.scale(1.2, 1.2);
@@ -44,9 +44,9 @@ export function paintCursor(c, g, mouse) {
 export function paintEnding(c, g) {
   const a = Math.max(0, Math.min(1, (g.ending - 2.4) / 1.2));
   if (!g.ending || !a) return;
-  c.globalAlpha = a; c.fillStyle = 'rgba(14,8,30,0.86)'; c.fillRect(0, 14, 720, 150); c.textAlign = 'center';
-  c.font = 'bold 40px Georgia, serif'; c.fillStyle = '#ffe9a8'; c.fillText('The lamp is lit', 360, 60);
-  c.font = '20px Georgia, serif'; c.fillStyle = '#fff6e4'; endingLines(g.flags).forEach((l, i) => c.fillText(l, 360, 96 + i * 27));
-  c.font = 'italic 14px Georgia, serif'; c.fillStyle = '#b8a8d8'; c.fillText('Press R to play again.', 360, 154);
+  c.globalAlpha = a; c.fillStyle = 'rgba(14,8,30,0.86)'; c.fillRect(0, 0, 720, 150); c.textAlign = 'center';
+  c.font = 'bold 62px Georgia, serif'; c.fillStyle = '#ffe9a8'; c.fillText('The lamp is lit', 360, 62);
+  c.font = '20px Georgia, serif'; c.fillStyle = '#fff6e4'; endingLines(g.flags).forEach((l, i) => c.fillText(l, 360, 100 + i * 24));
+  c.font = 'italic 14px Georgia, serif'; c.fillStyle = '#b8a8d8'; c.fillText('Press R to play again.', 360, 144);
   c.textAlign = 'left'; c.globalAlpha = 1;
 }

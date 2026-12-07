@@ -1,4 +1,5 @@
 // One frame of the harbour, back to front.
+import { paintHomecoming } from './homecoming.js';
 import { paintShimmer } from './sky.js';
 import { paintLampRoom } from './lamproom.js';
 import { paintShack, paintQuay, paintNet, paintCrate, paintCliff, paintTower, paintDoorAndLamp } from './shore.js';
@@ -6,6 +7,7 @@ import { paintWick, paintMarrow, paintCat } from './characters.js';
 
 export function paintScene(c, backdrop, g) {
   const t = g.time, f = g.flags;
+  if (g.room === 'sea') { paintHomecoming(c, g, t); return vignette(c); }
   if (g.room === 'lamp') { paintLampRoom(c, g, t); paintWick(c, g.wick, t); return vignette(c); }
   c.drawImage(backdrop, 0, 0, 960, 450);
   paintShimmer(c, t);
